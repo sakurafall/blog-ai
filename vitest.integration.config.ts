@@ -29,14 +29,15 @@ if (
 export default defineConfig({
   resolve: {
     alias: {
-      "@": fileURLToPath(new URL("./src", import.meta.url)),
+      "@/prisma": fileURLToPath(new URL("./src/prisma", import.meta.url)),
+      "@": fileURLToPath(new URL("./apps/web/src", import.meta.url)),
     },
   },
 
   test: {
     environment: "node",
 
-    include: ["**/*.integration.test.ts"],
+    include: ["apps/web/src/**/*.integration.test.ts"],
 
     env: { // 为测试进程注入数据库连接变量
       DATABASE_URL: databaseUrl,

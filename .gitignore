@@ -49,3 +49,9 @@ dist/
 /.claude/skills/
 /.cursor/skills/
 /.devin/skills/
+
+# Web application build artifacts
+/apps/web/.next/
+/apps/web/out/
+/apps/web/build/
+/apps/web/coverage/
