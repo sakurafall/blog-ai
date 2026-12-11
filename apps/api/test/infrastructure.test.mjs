@@ -17,6 +17,9 @@ import { AllExceptionsFilter } from "../dist/common/http/exception.filter.js";
 import { ZodValidationPipe } from "../dist/common/http/zod-validation.pipe.js";
 import { AppModule } from "../dist/app.module.js";
 
+// 集成测试只使用测试密钥和惰性数据库提供者，不连接真实数据库。
+process.env.API_JWT_SECRET = Buffer.alloc(32, 1).toString("base64url");
+
 test("configuration validates defaults and rejects invalid values without exposing them", () => {
   assert.deepEqual(loadConfig({}), { nodeEnv: "development", port: 3001 });
   assert.equal(loadConfig({ PORT: "4321", NODE_ENV: "production" }).port, 4321);

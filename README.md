@@ -4,7 +4,7 @@ This pnpm workspace contains the Next.js application in `apps/web` (`@blog-ai/we
 
 ## Requirements and installation
 
-Use Node.js 22 or newer and the pnpm version declared in `package.json`. Install dependencies with `pnpm install`. Existing environment files and database configuration remain at the repository root; the API health endpoint does not require a database or environment file.
+Use Node.js 22 or newer and the pnpm version declared in `package.json`. Install dependencies with `pnpm install`. Existing environment files and database configuration remain at the repository root; the API health endpoint does not require a database.
 
 ## Development
 
@@ -18,6 +18,8 @@ pnpm dev:api   # NestJS: http://localhost:3001/api/health
 The API uses native ESM and the Nest CLI's TypeScript watch compiler. It uses `PORT` when set, and defaults to 3001. Its health response is `{"status":"ok"}`. The existing `pnpm dev`, `pnpm build`, and `pnpm start` commands still target Next.js.
 
 The API reads `PORT` (integer 1–65535) and `NODE_ENV` (`development`, `test`, or `production`) from the process environment and validates them before listening. It does not load an environment file automatically. Invalid configuration stops startup without printing values. Bind `ZodValidationPipe` to a route parameter with its specific schema, for example `@Body(new ZodValidationPipe(schema))`; there is no implicit global schema discovery. HTTP errors use a `{ code, message }` envelope; unexpected errors are logged without request data or exception details.
+
+The API also requires `API_JWT_SECRET` at startup: a dedicated, randomly generated 32-byte key encoded as unpadded base64url. Generate one with `node -e "console.log(require('node:crypto').randomBytes(32).toString('base64url'))"` and supply it securely to the API process; do not reuse the NextAuth secret. Never commit the generated value. The API issues HS256 tokens with issuer and audience `blog-ai-api`, a 15-minute lifetime, and only a user ID and role as identity claims. `AuthGuard` is opt-in for routes and accepts an API-issued Bearer token; no login endpoint or NextAuth integration is included yet. Roles remain snapshots until token expiry, and this stage has no revocation mechanism.
 
 `GET /api/health` is a database-independent liveness check, not a readiness guarantee. DatabaseModule creates a lazy Prisma client through a DI token and closes it on application shutdown. It does not connect during startup. No readiness endpoint is included.
 

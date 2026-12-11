@@ -1,5 +1,6 @@
 import {
   DynamicModule,
+  Global,
   Inject,
   Injectable,
   Module,
@@ -21,6 +22,8 @@ class DatabaseLifecycle implements OnApplicationShutdown {
   }
 }
 
+// 全局导出同一个客户端，功能模块无需重复注册连接池。
+@Global()
 @Module({})
 export class DatabaseModule {
   static register(

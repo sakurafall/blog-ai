@@ -7,6 +7,7 @@ import {
 } from "@nestjs/common";
 import { AppError, ErrorCode } from "../errors.js";
 
+// AppError用：ErrorCode 映射对应 HTTP 状态码
 const statusByCode: Record<ErrorCode, number> = {
   VALIDATION_ERROR: 400,
   BAD_REQUEST: 400,
@@ -16,6 +17,8 @@ const statusByCode: Record<ErrorCode, number> = {
   CONFLICT: 409,
   INTERNAL_ERROR: 500,
 };
+
+// 内置HttpException用： HTTP 状态码 映射对应 ErrorCode 
 const codesByStatus: Partial<Record<number, ErrorCode>> = {
   400: ErrorCode.BAD_REQUEST,
   401: ErrorCode.UNAUTHORIZED,
@@ -35,10 +38,14 @@ export class AllExceptionsFilter implements ExceptionFilter {
     let status = 500;
     let code: ErrorCode = ErrorCode.INTERNAL_ERROR;
     let message = "Internal server error";
+
+    // 处理 AppError异常
     if (exception instanceof AppError) {
       code = exception.code;
       status = statusByCode[code] ?? 500;
       if (status < 500) message = exception.message;
+
+    // 处理 HttpException
     } else if (exception instanceof HttpException) {
       const candidate = exception.getStatus();
       status =
@@ -52,8 +59,11 @@ export class AllExceptionsFilter implements ExceptionFilter {
       if (status < 500)
         message = status === 404 ? "Not found" : "Request failed";
     }
+
+    // logger日志
     if (status >= 500)
       this.logger.error(`Request failed with status ${status} (${code})`);
+
     response.status(status).json({ code, message });
   }
 }
