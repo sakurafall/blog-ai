@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { DatabaseModule } from './database.module.js';
-import { AppController } from './app.controller.js';
-import { HealthService } from './health.service.js';
+import { DatabaseModule } from './database/database.module.js';
+import { HealthModule } from './modules/health/health.module.js';
 
-@Module({ imports: [DatabaseModule.register()], controllers: [AppController], providers: [HealthService] })
+// 根模块只负责组合基础设施和功能模块。
+@Module({ imports: [DatabaseModule.register(), HealthModule] })
 export class AppModule {}

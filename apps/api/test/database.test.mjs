@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { Module } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { DATABASE, DatabaseModule } from '../dist/database.module.js';
+import { DATABASE, DatabaseModule } from '../dist/database/database.module.js';
 
 // 替身验证 Nest 注入、单次初始化与关闭，不触发真实数据库连接。
 test('database provider is initialized once and closed on application shutdown', async () => {

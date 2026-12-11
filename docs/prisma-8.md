@@ -11,7 +11,7 @@ This project is set up for PostgreSQL. Prisma ORM also supports other databases.
 
 ## Your data contract
 
-Your data contract is the heart of your application. It lives at [`src/prisma/contract.prisma`](src/prisma/contract.prisma) and describes your models:
+Your data contract is the heart of your application. It lives at [`packages/database/contract.prisma`](../packages/database/contract.prisma) and describes your models:
 
 ```prisma
 model User {
@@ -25,7 +25,7 @@ model User {
 Every model you define in your contract can be queried from your app. Your editor will autocomplete the query methods and show you what type each model field is:
 
 ```typescript
-import { db } from './src/prisma/db';
+import { db } from '@blog-ai/database/db';
 
 const user = await db.orm.public.User
   .where({ email: 'alice@example.com' })
@@ -46,7 +46,7 @@ If you use a framework like Next.js or Vite, the Prisma ORM plugin will do this 
 
 ## Configuration
 
-[`prisma.config.ts`](prisma.config.ts) tells the CLI where your contract lives and how to connect to your database. It loads environment variables from `.env` automatically:
+[`prisma.config.ts`](../prisma.config.ts) tells the CLI where your contract lives and how to connect to your database. It loads environment variables from `.env` automatically:
 
 ```typescript
 import 'dotenv/config';
@@ -55,7 +55,7 @@ import { defineConfig as ormConfig } from '@prisma/orm-postgres/config';
 
 export default definePrismaConfig({
   orm: ormConfig({
-    contract: './src/prisma/contract.prisma',
+    contract: './packages/database/contract.prisma',
     db: {
       connection: process.env['DATABASE_URL']!,
     },
@@ -63,7 +63,7 @@ export default definePrismaConfig({
 });
 ```
 
-Notice the `DATABASE_URL` above? It's defined in your [`.env`](./.env) file:
+Notice the `DATABASE_URL` above? It's defined in your [`.env`](../.env) file:
 
 ```env
 DATABASE_URL="postgresql://user:password@localhost:5432/mydb"
@@ -85,15 +85,15 @@ pnpm prisma migration status    # Show migration status
 
 | File | Purpose |
 |---|---|
-| [`src/prisma/contract.prisma`](src/prisma/contract.prisma) | Your data contract — define your models here |
-| [`prisma.config.ts`](prisma.config.ts) | CLI configuration |
-| [`src/prisma/db.ts`](src/prisma/db.ts) | Database client — `import { db } from './src/prisma/db'` |
-| `src/prisma/contract.json` | Compiled contract (generated) |
-| `src/prisma/contract.d.ts` | Contract types (generated) |
+| [`packages/database/contract.prisma`](../packages/database/contract.prisma) | Your data contract — define your models here |
+| [`prisma.config.ts`](../prisma.config.ts) | CLI configuration |
+| [`packages/database/db.js`](../packages/database/db.js) | Database client — `import { db } from '@blog-ai/database/db'` |
+| `packages/database/contract.json` | Compiled contract (generated) |
+| `packages/database/contract.d.ts` | Contract types (generated) |
 
 ### Workflow
 
-1. Edit [`src/prisma/contract.prisma`](src/prisma/contract.prisma) to add or change models.
+1. Edit [`packages/database/contract.prisma`](../packages/database/contract.prisma) to add or change models.
 2. Run `pnpm prisma contract emit` to regenerate the contract.
 3. Query your models — your IDE will autocomplete everything.
 

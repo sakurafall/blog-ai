@@ -2,8 +2,8 @@ import "reflect-metadata";
 import { Logger } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { AppModule } from "./app.module.js";
-import { loadConfig } from "./config.js";
-import { AllExceptionsFilter } from "./http/exception.filter.js";
+import { loadConfig } from "./config/config.js";
+import { AllExceptionsFilter } from "./common/http/exception.filter.js";
 
 async function bootstrap() {
   let config: ReturnType<typeof loadConfig>;

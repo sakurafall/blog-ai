@@ -11,10 +11,10 @@ import {
 } from "@nestjs/common";
 import { NestFactory } from "@nestjs/core";
 import { z } from "zod";
-import { loadConfig } from "../dist/config.js";
-import { AppError, ErrorCode } from "../dist/errors.js";
-import { AllExceptionsFilter } from "../dist/http/exception.filter.js";
-import { ZodValidationPipe } from "../dist/http/zod-validation.pipe.js";
+import { loadConfig } from "../dist/config/config.js";
+import { AppError, ErrorCode } from "../dist/common/errors.js";
+import { AllExceptionsFilter } from "../dist/common/http/exception.filter.js";
+import { ZodValidationPipe } from "../dist/common/http/zod-validation.pipe.js";
 import { AppModule } from "../dist/app.module.js";
 
 test("configuration validates defaults and rejects invalid values without exposing them", () => {

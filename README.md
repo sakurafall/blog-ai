@@ -42,12 +42,13 @@ The applications can be built and started separately. Existing database-related 
 
 ```text
 apps/web/            Next.js application
-apps/api/            NestJS API and DatabaseModule
+apps/api/            NestJS API: config/, database/, common/ and modules/health/
 packages/database/   private runtime package, contract and emitted artifacts
 prisma.config.ts     repository-root Prisma CLI configuration
 migrations/          single authoritative migration history
 scripts/             existing database scripts (run from repository root)
 vitest*.config.ts    repository-root test configuration
+docs/prisma-8.md     Prisma technical reference
 ```
 
 The contract and its generated artifacts live together in the database package. The root Prisma configuration points to that contract; the existing migration history and CLI configuration remain at the root to preserve the established CLI working directory and migration discovery. Run existing CLI commands and scripts from the repository root. The Web alias `@/prisma/*` points to the package; `@/*` otherwise points to Web source. The runtime factory creates a separate lazy client for the API; Web and scripts retain their existing dotenv-loaded singleton. Prisma 8 connects only when a query or explicit connection requires it, and the API closes its client on shutdown. The API does not load root environment files automatically: provide `DATABASE_URL` through its process environment when database operations are introduced. Health remains database independent.
