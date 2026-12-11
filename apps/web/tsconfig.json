@@ -24,7 +24,7 @@
     ],
     "paths": {
       "@/prisma/*": [
-        "../../src/prisma/*"
+        "../../packages/database/*"
       ],
       "@/*": [
         "./src/*"

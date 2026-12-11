@@ -1,4 +1,4 @@
-import { db } from "../src/prisma/db";
+import { db } from "../packages/database/db.js";
 
 async function main() {
   const posts = await db.orm.public.Post.all();

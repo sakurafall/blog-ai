@@ -1,6 +1,6 @@
 import "dotenv/config";
 import bcrypt from "bcryptjs";
-import { db } from "../src/prisma/db";
+import { db } from "../packages/database/db.js";
 
 async function main() {
   const email = process.env.ADMIN_EMAIL;

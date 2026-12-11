@@ -4,7 +4,7 @@ import { fileURLToPath, URL } from "node:url";
 export default defineConfig({
   resolve: {
     alias: {
-      "@/prisma": fileURLToPath(new URL("./src/prisma", import.meta.url)),
+      "@/prisma": fileURLToPath(new URL("./packages/database", import.meta.url)),
       "@": fileURLToPath(new URL("./apps/web/src", import.meta.url)),
     },
   },

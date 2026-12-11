@@ -1,4 +1,4 @@
-import { db } from "../src/prisma/db";
+import { db } from "../packages/database/db.js";
 
 const posts = [
   {
